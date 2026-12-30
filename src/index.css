@@ -3,8 +3,8 @@
 
 :root {
   --nyto-bg: #f4f7fb;
-  --nyto-surface: #ffffff;
-  --nyto-surface-elevated: #edf2f8;
+  --nyto-surface: rgba(255, 255, 255, 0.84);
+  --nyto-surface-elevated: rgba(237, 242, 248, 0.9);
   --nyto-border: rgba(11, 21, 38, 0.1);
   --nyto-border-strong: rgba(11, 21, 38, 0.18);
   --nyto-text: #0b1526;
@@ -18,16 +18,16 @@
   --nyto-danger-soft: rgba(220, 38, 38, 0.08);
   --nyto-warning: #b45309;
   --nyto-success: #047857;
-  --nyto-nav-bg: rgba(244, 247, 251, 0.9);
+  --nyto-nav-bg: rgba(244, 247, 251, 0.84);
   --nyto-shadow: 0 1px 2px rgba(8, 13, 24, 0.04), 0 8px 24px -16px rgba(8, 13, 24, 0.12);
 }
 
 .dark {
   --nyto-bg: #080d18;
-  --nyto-surface: #0b1526;
-  --nyto-surface-elevated: #101e36;
-  --nyto-border: rgba(135, 148, 168, 0.14);
-  --nyto-border-strong: rgba(135, 148, 168, 0.28);
+  --nyto-surface: rgba(11, 21, 38, 0.78);
+  --nyto-surface-elevated: rgba(16, 30, 54, 0.88);
+  --nyto-border: rgba(135, 148, 168, 0.16);
+  --nyto-border-strong: rgba(135, 148, 168, 0.3);
   --nyto-text: #f4f7fb;
   --nyto-text-secondary: #c5d0e0;
   --nyto-text-muted: #8794a8;
@@ -39,7 +39,7 @@
   --nyto-danger-soft: rgba(248, 113, 113, 0.12);
   --nyto-warning: #fbbf24;
   --nyto-success: #34d399;
-  --nyto-nav-bg: rgba(8, 13, 24, 0.88);
+  --nyto-nav-bg: rgba(8, 13, 24, 0.8);
   --nyto-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -18px rgba(0, 0, 0, 0.65);
 }
 
@@ -96,11 +96,15 @@
 .nyto-surface {
   background-color: var(--nyto-surface);
   border: 1px solid var(--nyto-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .nyto-surface-elevated {
   background-color: var(--nyto-surface-elevated);
   border: 1px solid var(--nyto-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .nyto-nav-glass {

@@ -14,6 +14,11 @@ import {
 } from '../types/nyto';
 import { applyBackupRestore, buildBackupPayload, downloadBackupJson } from '../utils/backup';
 import { createId, normalizeTagName, tagIdFromName } from '../utils/ids';
+import {
+  hideNativeSplash,
+  registerNativeBackHandler,
+  syncNativeSystemBars,
+} from '../utils/native';
 import { usePrefersReducedMotion } from '../utils/pwa';
 
 export interface ToastItem {
@@ -203,7 +208,15 @@ export const NytoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {
       // Ignore restricted storage
     }
+
+    void syncNativeSystemBars(resolvedTheme);
   }, [resolvedTheme, preferences.theme, effectiveReducedMotion]);
+
+  // Hide Capacitor native splash screen once IndexedDB workspace is ready
+  useEffect(() => {
+    if (!ready) return;
+    void hideNativeSplash();
+  }, [ready]);
 
   // Sync hash routing (APK WebView-safe — no pushState path mutation)
   const setActiveSection = useCallback((section: NavSection) => {
@@ -224,6 +237,25 @@ export const NytoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  // Android hardware back-button navigation via Capacitor App plugin
+  useEffect(() => {
+    return registerNativeBackHandler(() => {
+      if (focusMode) {
+        setFocusMode(false);
+        return true;
+      }
+      if (activeSection === 'notes' && activeNoteId !== null) {
+        setActiveNoteId(null);
+        return true;
+      }
+      if (activeSection !== 'home') {
+        setActiveSection('home');
+        return true;
+      }
+      return false;
+    });
+  }, [focusMode, activeSection, activeNoteId, setActiveSection]);
 
   // Prevent accidental external navigation inside Android WebView
   useEffect(() => {
@@ -715,11 +747,20 @@ export const NytoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       tags,
       preferences: updatedPrefs,
     });
-    const filename = downloadBackupJson(payload);
-    setPreferences(updatedPrefs);
-    await persistSafe(() => nytoDb.savePreferences(updatedPrefs));
-    showToast(`Backup exported: ${filename}`);
-    return filename;
+    try {
+      const { filename, method } = await downloadBackupJson(payload);
+      setPreferences(updatedPrefs);
+      await persistSafe(() => nytoDb.savePreferences(updatedPrefs));
+      showToast(
+        method === 'shared'
+          ? `Backup ready to save: ${filename}`
+          : `Backup exported: ${filename}`
+      );
+      return filename;
+    } catch {
+      showToast('Could not export backup file.');
+      return '';
+    }
   }, [notes, tasks, folders, taskLists, tags, preferences, persistSafe, showToast]);
 
   const restoreBackup = useCallback(

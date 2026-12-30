@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#168BFF</color>
+    <color name="colorPrimaryDark">#080D18</color>
+    <color name="colorAccent">#22D3EE</color>
+    <color name="nyto_bg_dark">#080D18</color>
+    <color name="nyto_surface_dark">#0B1526</color>
+    <color name="nyto_bg_light">#F4F7FB</color>
+</resources>

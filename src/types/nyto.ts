@@ -117,7 +117,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   id: 'default',
   theme: 'dark',
   binaryAnimationEnabled: true,
-  binaryAnimationIntensity: 35,
+  binaryAnimationIntensity: 55,
   reduceMotion: false,
   compactMode: false,
   editorFontSize: 'md',

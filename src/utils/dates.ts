@@ -1,3 +1,5 @@
+import { exportTextFile } from './native';
+
 /**
  * Local-timezone date helpers avoiding UTC off-by-one bugs on mobile devices.
  */
@@ -107,17 +109,18 @@ export function isUpcoming(dueDate: string | null, completed: boolean): boolean 
   return dueDate > getLocalTodayISO();
 }
 
+
 /**
  * Exports a single task reminder as a standard .ics calendar event file
  * so Android/iOS/desktop calendars can trigger reliable background alarms.
  */
-export function downloadTaskIcs(task: {
+export async function downloadTaskIcs(task: {
   id: string;
   title: string;
   description: string;
   reminderAt: string | null;
   dueDate: string | null;
-}): boolean {
+}): Promise<boolean> {
   let dtStart: Date;
   if (task.reminderAt) {
     dtStart = new Date(task.reminderAt);
@@ -165,14 +168,7 @@ export function downloadTaskIcs(task: {
     'END:VCALENDAR',
   ].join('\r\n');
 
-  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `nyto-reminder-${task.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32) || 'task'}.ics`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const filename = `nyto-reminder-${task.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32) || 'task'}.ics`;
+  await exportTextFile(filename, ics, 'text/calendar;charset=utf-8', 'Save Task Reminder');
   return true;
 }

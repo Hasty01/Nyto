@@ -167,12 +167,16 @@ export const TasksView: React.FC = () => {
     }
   };
 
-  const handleExportIcs = (task: Task) => {
-    const ok = downloadTaskIcs(task);
-    if (ok) {
-      showToast('Calendar reminder (.ics) downloaded.');
-    } else {
-      showToast('Add a due date or reminder time first.');
+  const handleExportIcs = async (task: Task) => {
+    try {
+      const ok = await downloadTaskIcs(task);
+      if (ok) {
+        showToast('Calendar reminder (.ics) ready.');
+      } else {
+        showToast('Add a due date or reminder time first.');
+      }
+    } catch {
+      showToast('Could not export calendar reminder.');
     }
   };
 

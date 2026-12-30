@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { isNativePlatform } from './native';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -6,11 +7,13 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 /**
- * Registers the offline-first Service Worker when supported.
- * Fails silently inside restricted Android WebViews (e.g. file:// origins).
+ * Registers the offline-first Service Worker when running as a web PWA.
+ * Inside native Capacitor Android, assets are already bundled locally in the APK,
+ * so skipping SW avoids stale caches across APK upgrades.
  */
 export function registerServiceWorker(): void {
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
+  if (isNativePlatform()) return;
   const isSecure =
     window.location.protocol === 'https:' ||
     window.location.hostname === 'localhost' ||

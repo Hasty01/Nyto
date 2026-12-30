@@ -14,6 +14,7 @@ import {
 } from '../types/nyto';
 import { getLocalTodayISO } from './dates';
 import { normalizeTagName, tagIdFromName } from './ids';
+import { exportTextFile } from './native';
 
 export interface ValidationResult {
   valid: boolean;
@@ -96,19 +97,19 @@ export function buildBackupPayload(data: {
   };
 }
 
-export function downloadBackupJson(payload: NytoBackupPayload): string {
+export async function downloadBackupJson(payload: NytoBackupPayload): Promise<{
+  filename: string;
+  method: 'shared' | 'downloaded';
+}> {
   const filename = `nyto-backup-${getLocalTodayISO()}.json`;
   const json = JSON.stringify(payload, null, 2);
-  const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  document.body.removeChild(anchor);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  return filename;
+  const method = await exportTextFile(
+    filename,
+    json,
+    'application/json;charset=utf-8',
+    'Export NYTO Backup'
+  );
+  return { filename, method };
 }
 
 export function validateBackupJson(rawText: string): ValidationResult {
