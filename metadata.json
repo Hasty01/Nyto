@@ -1,0 +1,6 @@
+{
+  "name": "NYTO",
+  "description": "Your mind. Your notes. Your day. Offline-first personal productivity app with notes, checklists, tasks, and daily focus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

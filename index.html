@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>NYTO — Your mind. Your notes. Your day.</title>
+    <meta
+      name="description"
+      content="Your mind. Your notes. Your day. Offline-first personal productivity workspace for notes, checklists, tasks, and daily focus."
+    />
+    <meta property="og:title" content="NYTO — Your mind. Your notes. Your day." />
+    <meta
+      property="og:description"
+      content="Offline-first personal productivity workspace for notes, checklists, tasks, and daily focus."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#080D18" id="meta-theme-color" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NYTO" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('nyto-theme-cache');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'light' ? false : saved === 'system' ? prefersDark : true;
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', isDark ? '#080D18' : '#F4F7FB');
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* Inline critical launch splash styles so the app never flashes blank in WebView */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background: #080d18;
+        color: #f4f7fb;
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      html:not(.dark),
+      html:not(.dark) body {
+        background: #f4f7fb;
+        color: #0b1526;
+      }
+      #nyto-boot-loader {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: inherit;
+        z-index: 9999;
+      }
+      #nyto-boot-loader img {
+        height: 44px;
+        width: auto;
+        object-fit: contain;
+      }
+      #nyto-boot-loader .boot-logo-light {
+        display: none;
+      }
+      html:not(.dark) #nyto-boot-loader .boot-logo-dark {
+        display: none;
+      }
+      html:not(.dark) #nyto-boot-loader .boot-logo-light {
+        display: block;
+      }
+      #nyto-boot-loader .boot-bar {
+        width: 108px;
+        height: 2px;
+        background: rgba(135, 148, 168, 0.25);
+        overflow: hidden;
+        border-radius: 999px;
+      }
+      #nyto-boot-loader .boot-bar-fill {
+        width: 45%;
+        height: 100%;
+        background: linear-gradient(90deg, #22d3ee, #168bff);
+        animation: nyto-boot-slide 1.1s ease-in-out infinite;
+      }
+      @keyframes nyto-boot-slide {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(240%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #nyto-boot-loader .boot-bar-fill {
+          width: 100%;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="nyto-boot-loader" role="status" aria-label="Loading NYTO">
+        <img
+          src="./assets/aistudio/nyto-logo-horizontal-dark_20e70859.png"
+          alt="NYTO"
+          class="boot-logo-dark"
+        />
+        <img
+          src="./assets/aistudio/nyto-logo-horizontal_cb378d6d.png"
+          alt="NYTO"
+          class="boot-logo-light"
+        />
+        <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

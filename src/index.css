@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --nyto-bg: #f4f7fb;
+  --nyto-surface: #ffffff;
+  --nyto-surface-elevated: #edf2f8;
+  --nyto-border: rgba(11, 21, 38, 0.1);
+  --nyto-border-strong: rgba(11, 21, 38, 0.18);
+  --nyto-text: #0b1526;
+  --nyto-text-secondary: #43536b;
+  --nyto-text-muted: #5c6c82;
+  --nyto-accent: #0891b2;
+  --nyto-accent-strong: #168bff;
+  --nyto-accent-soft: rgba(22, 139, 255, 0.1);
+  --nyto-accent-text: #0369a1;
+  --nyto-danger: #dc2626;
+  --nyto-danger-soft: rgba(220, 38, 38, 0.08);
+  --nyto-warning: #b45309;
+  --nyto-success: #047857;
+  --nyto-nav-bg: rgba(244, 247, 251, 0.9);
+  --nyto-shadow: 0 1px 2px rgba(8, 13, 24, 0.04), 0 8px 24px -16px rgba(8, 13, 24, 0.12);
+}
+
+.dark {
+  --nyto-bg: #080d18;
+  --nyto-surface: #0b1526;
+  --nyto-surface-elevated: #101e36;
+  --nyto-border: rgba(135, 148, 168, 0.14);
+  --nyto-border-strong: rgba(135, 148, 168, 0.28);
+  --nyto-text: #f4f7fb;
+  --nyto-text-secondary: #c5d0e0;
+  --nyto-text-muted: #8794a8;
+  --nyto-accent: #22d3ee;
+  --nyto-accent-strong: #168bff;
+  --nyto-accent-soft: rgba(34, 211, 238, 0.12);
+  --nyto-accent-text: #22d3ee;
+  --nyto-danger: #f87171;
+  --nyto-danger-soft: rgba(248, 113, 113, 0.12);
+  --nyto-warning: #fbbf24;
+  --nyto-success: #34d399;
+  --nyto-nav-bg: rgba(8, 13, 24, 0.88);
+  --nyto-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -18px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  html {
+    background-color: var(--nyto-bg);
+    color: var(--nyto-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--nyto-bg);
+    color: var(--nyto-text);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nyto-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(34, 211, 238, 0.25);
+    color: inherit;
+  }
+}
+
+.nyto-surface {
+  background-color: var(--nyto-surface);
+  border: 1px solid var(--nyto-border);
+}
+
+.nyto-surface-elevated {
+  background-color: var(--nyto-surface-elevated);
+  border: 1px solid var(--nyto-border);
+}
+
+.nyto-nav-glass {
+  background-color: var(--nyto-nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nyto-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 0px);
+}
+
+.nyto-bottom-nav-pad {
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.nyto-balance {
+  text-wrap: balance;
+}
+
+/* Custom subtle scrollbars without hurting mobile scroll */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--nyto-border-strong);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--nyto-text-muted);
+  }
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.nyto-reduce-motion *,
+.nyto-reduce-motion *::before,
+.nyto-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Hide scrollbars cleanly for horizontal filter rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
